@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua Rodriguez — People Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition: 0.3s ease;
+}
+[data-theme="dark"]{
+  --bg: #0b0b12; --bg2: #13131e; --card: rgba(255,255,255,0.03);
+  --card-hover: rgba(255,255,255,0.07); --border: rgba(255,255,255,0.06);
+  --text: #e8e8ed; --text2: #9898a6; --accent: #7c6cf0;
+  --accent2: #a594fd; --accent-bg: rgba(124,108,240,0.08);
+  --accent-border: rgba(124,108,240,0.2); --shadow: rgba(0,0,0,0.4);
+  --toggle-bg: #2a2a36;
+  --glow: rgba(124,108,240,0.15);
+  --gradient-1: linear-gradient(135deg, #7c6cf0 0%, #a594fd 50%, #6ee7b7 100%);
+  --gradient-2: linear-gradient(135deg, #7c6cf0, #ec4899);
+  --mesh-1: radial-gradient(ellipse at 20% 50%, rgba(124,108,240,0.08) 0%, transparent 50%);
+  --mesh-2: radial-gradient(ellipse at 80% 20%, rgba(236,72,153,0.06) 0%, transparent 50%);
+  --mesh-3: radial-gradient(ellipse at 50% 80%, rgba(110,231,183,0.05) 0%, transparent 50%);
+}
+[data-theme="light"]{
+  --bg: #f6f6fc; --bg2: #ffffff; --card: rgba(0,0,0,0.02);
+  --card-hover: rgba(0,0,0,0.05); --border: rgba(0,0,0,0.07);
+  --text: #1a1a2e; --text2: #6b6b80; --accent: #6355d0;
+  --accent2: #7c6cf0; --accent-bg: rgba(99,85,208,0.06);
+  --accent-border: rgba(99,85,208,0.15); --shadow: rgba(0,0,0,0.06);
+  --toggle-bg: #e4e4ec;
+  --glow: rgba(99,85,208,0.08);
+  --gradient-1: linear-gradient(135deg, #6355d0 0%, #7c6cf0 50%, #10b981 100%);
+  --gradient-2: linear-gradient(135deg, #6355d0, #db2777);
+  --mesh-1: radial-gradient(ellipse at 20% 50%, rgba(99,85,208,0.06) 0%, transparent 50%);
+  --mesh-2: radial-gradient(ellipse at 80% 20%, rgba(219,39,119,0.04) 0%, transparent 50%);
+  --mesh-3: radial-gradient(ellipse at 50% 80%, rgba(16,185,129,0.04) 0%, transparent 50%);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;transition:background var(--transition),color var(--transition);overflow-x:hidden}
+
+/* AMBIENT BACKGROUND */
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--mesh-1),var(--mesh-2),var(--mesh-3)}
+
+/* NOISE TEXTURE */
+.bg-mesh::after{content:'';position:absolute;inset:0;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:color-mix(in srgb, var(--bg) 80%, transparent);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border);padding:0 2rem;transition:all var(--transition)}
+nav.scrolled{box-shadow:0 4px 30px var(--shadow)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:60px}
+.nav-logo{font-weight:600;font-size:1.1rem;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;letter-spacing:-0.02em}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color var(--transition);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);border-radius:1px;transition:width 0.3s ease}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%}
+
+/* THEME TOGGLE */
+.theme-toggle{background:var(--toggle-bg);border:1px solid var(--border);width:48px;height:26px;border-radius:13px;cursor:pointer;position:relative;transition:all var(--transition)}
+.theme-toggle::after{content:'☀️';font-size:0.7rem;display:flex;align-items:center;justify-content:center;position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--accent);transition:transform var(--transition)}
+[data-theme="dark"] .theme-toggle::after{content:'🌙';transform:translateX(0)}
+[data-theme="light"] .theme-toggle::after{content:'☀️';transform:translateX(22px)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+
+/* SECTIONS */
+section{padding:90px 2rem;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.stitle{font-size:0.78rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.5rem}
+.section-title{font-size:2rem;font-weight:600;margin-bottom:0.3rem;letter-spacing:-0.02em}
+.section-sub{color:var(--text2);margin-bottom:2.5rem;font-size:1rem}
+
+/* GRADIENT TEXT UTILITY */
+.grad-text{background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* FADE IN ANIMATION */
+.fi{opacity:0;transform:translateY(28px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1)}
+.fi.v{opacity:1;transform:translateY(0)}
+.fi:nth-child(2){transition-delay:0.08s}
+.fi:nth-child(3){transition-delay:0.16s}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:60px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;width:100%}
+.hero-label{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:50px;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent);font-size:0.8rem;font-weight:600;margin-bottom:1.2rem;letter-spacing:0.03em;animation:pulse-border 3s ease-in-out infinite}
+@keyframes pulse-border{0%,100%{border-color:var(--accent-border)}50%{border-color:var(--accent)}}
+.hero-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-name{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:600;line-height:1.15;letter-spacing:-0.03em;margin-bottom:0.3rem;padding-bottom:0.05em}
+.hero-name .first{display:block}
+.hero-name .last{display:block;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-bottom:0.1em}
+.hero-role{font-size:1.15rem;font-weight:500;color:var(--accent2);margin-bottom:1rem}
+.hero-desc{font-size:1.05rem;color:var(--text2);max-width:620px;line-height:1.75;margin-bottom:2rem}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn{padding:12px 28px;border-radius:12px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);cursor:pointer;border:none;font-family:var(--font);position:relative;overflow:hidden}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(124,108,240,0.25)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,108,240,0.4)}
+.btn-p::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);opacity:0;transition:opacity 0.3s}
+.btn-p:hover::before{opacity:1}
+.btn-s{background:var(--card);color:var(--text);border:1px solid var(--border);backdrop-filter:blur(8px)}
+.btn-s:hover{background:var(--card-hover);transform:translateY(-3px);border-color:var(--accent-border)}
+
+/* HEADSHOT */
+.headshot-wrap{position:relative}
+.headshot-wrap::before{content:'';position:absolute;inset:-8px;border-radius:50%;background:var(--gradient-1);opacity:0.2;filter:blur(20px);animation:glow-rotate 8s linear infinite}
+@keyframes glow-rotate{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.05)}100%{transform:rotate(360deg) scale(1)}}
+.headshot{width:260px;height:260px;border-radius:50%;object-fit:cover;border:3px solid var(--accent-border);box-shadow:0 20px 60px var(--shadow);position:relative;z-index:1;transition:transform 0.5s cubic-bezier(0.16,1,0.3,1)}
+.headshot:hover{transform:scale(1.03)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:start}
+.about-text{color:var(--text2);line-height:1.8;font-size:0.98rem}
+.about-text p+p{margin-top:1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.3rem;text-align:center;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;inset:0;background:var(--gradient-1);opacity:0;transition:opacity 0.3s}
+.stat:hover{border-color:var(--accent-border);transform:translateY(-4px);box-shadow:0 8px 24px var(--glow)}
+.stat:hover::before{opacity:0.04}
+.stat-n{font-size:1.8rem;font-weight:600;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative}
+.stat-l{font-size:0.78rem;color:var(--text2);margin-top:2px;position:relative}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden}
+.skill-cat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient-1);opacity:0;transition:opacity 0.3s}
+.skill-cat:hover{border-color:var(--accent-border);transform:translateY(-3px);box-shadow:0 8px 24px var(--glow)}
+.skill-cat:hover::before{opacity:1}
+.skill-cat h3{font-size:1rem;margin-bottom:0.8rem;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{padding:5px 12px;border-radius:8px;font-size:0.8rem;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--text2);transition:all 0.25s ease}
+.tag:hover{color:var(--accent);background:rgba(124,108,240,0.12);transform:translateY(-1px)}
+
+/* EXPERIENCE */
+.tl{position:relative;padding-left:2rem}
+.tl::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom, var(--accent), var(--accent-border), transparent)}
+.tl-item{position:relative;margin-bottom:2.2rem;padding-left:2rem}
+.tl-item::before{content:'';position:absolute;left:-2rem;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 4px var(--accent-bg);transition:all 0.3s}
+.tl-item:hover::before{box-shadow:0 0 0 6px var(--accent-bg);background:var(--accent)}
+.tl-item .date{font-size:0.82rem;color:var(--accent);font-weight:600;margin-bottom:0.2rem}
+.tl-item h3{font-size:1.05rem;margin-bottom:0.15rem;font-weight:500}
+.tl-item .co{color:var(--text2);font-size:0.9rem;margin-bottom:0.4rem}
+.tl-item p{color:var(--text2);font-size:0.88rem;line-height:1.6}
+.tl-item ul{color:var(--text2);font-size:0.88rem;line-height:1.7;margin-top:0.3rem;padding-left:1.2rem}
+
+/* EDUCATION */
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);position:relative}
+.proj:hover{border-color:var(--accent-border);transform:translateY(-6px);box-shadow:0 16px 48px var(--glow)}
+.proj-banner{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative;overflow:hidden}
+.proj-banner::before{content:'';position:absolute;inset:0;background:inherit;filter:blur(0);transition:filter 0.4s}
+.proj:hover .proj-banner::before{filter:blur(2px) brightness(1.1)}
+.g1{background:linear-gradient(135deg,#7c6cf0 0%,#a594fd 50%,#c4b5fd 100%)}
+.g2{background:linear-gradient(135deg,#10b981 0%,#34d399 50%,#6ee7b7 100%)}
+.g3{background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 50%,#fcd34d 100%)}
+.g4{background:linear-gradient(135deg,#ec4899 0%,#f472b6 50%,#f9a8d4 100%)}
+.proj-banner span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.proj-body{padding:1.4rem}
+.proj-body h3{font-size:1.05rem;margin-bottom:0.4rem;font-weight:500}
+.proj-body p{font-size:0.85rem;color:var(--text2);margin-bottom:0.8rem;line-height:1.6}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.8rem}
+.proj-tags span{padding:3px 10px;border-radius:6px;font-size:0.72rem;background:var(--accent-bg);color:var(--text2);font-weight:500}
+.proj-links{display:flex;gap:1.2rem}
+.proj-links a{color:var(--accent);font-size:0.84rem;text-decoration:none;font-weight:600;transition:all 0.25s;display:inline-flex;align-items:center;gap:4px}
+.proj-links a:hover{color:var(--accent2);gap:8px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact-form{display:flex;flex-direction:column;gap:0.8rem}
+.contact-form input,.contact-form textarea{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 16px;color:var(--text);font-size:0.95rem;font-family:var(--font);transition:all var(--transition);outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-info{display:flex;flex-direction:column;justify-content:center;gap:1.3rem}
+.c-item{display:flex;align-items:center;gap:0.8rem;transition:transform 0.25s ease}
+.c-item:hover{transform:translateX(4px)}
+.c-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-bg);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;color:var(--accent)}
+.c-item:hover .c-icon{background:var(--accent);border-color:var(--accent);color:#fff}
+.c-item a{color:var(--accent);text-decoration:none;font-weight:500;font-size:0.95rem}
+.c-item span{display:block;color:var(--text2);font-size:0.8rem}
+
+/* LANGS */
+.lang-grid{display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:1rem}
+.lang{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1.2rem;text-align:center;transition:all 0.3s cubic-bezier(0.16,1,0.3,1)}
+.lang:hover{border-color:var(--accent-border);transform:translateY(-2px)}
+.lang-name{font-weight:600;font-size:0.9rem}
+.lang-level{font-size:0.75rem;color:var(--text2)}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--gradient-1);z-index:200;width:0%;transition:width 0.1s linear;border-radius:0 2px 2px 0}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--accent);color:#fff;padding:14px 24px;border-radius:12px;font-weight:600;font-size:0.9rem;transform:translateY(80px);opacity:0;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);z-index:200;box-shadow:0 8px 24px rgba(124,108,240,0.3)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* FOOTER */
+footer{text-align:center;padding:2.5rem;border-top:1px solid var(--border);color:var(--text2);font-size:0.85rem;position:relative;z-index:1}
+footer a{color:var(--accent);text-decoration:none}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:2rem;left:2rem;width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(8px);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;z-index:150;opacity:0;transform:translateY(20px);transition:all 0.3s;text-decoration:none}
+.back-top.show{opacity:1;transform:translateY(0)}
+.back-top:hover{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:color-mix(in srgb, var(--bg) 95%, transparent);backdrop-filter:blur(24px);padding:1rem 2rem;gap:1rem;border-bottom:1px solid var(--border)}
+  .hamburger{display:block}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-grid .headshot-wrap{order:-1;justify-self:center}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  section{padding:60px 1.5rem}
+  .headshot{width:180px;height:180px}
+  .proj-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-name{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Joshua Rodriguez</a>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="ai-framework.html">AI Framework</a></li>
+      <li><button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-content fi">
+      <div class="hero-label"><span class="dot"></span> Open to Opportunities</div>
+      <h1 class="hero-name"><span class="first">Joshua</span><span class="last">Rodriguez</span></h1>
+      <p class="hero-role">People Leader &amp; AI Enablement Strategist</p>
+      <p class="hero-desc">16+ years leading teams at Square and Apple. I translate AI capabilities into measurable business outcomes through enablement, coaching systems, and cross-functional execution.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-p">View My Work</a>
+        <a href="Joshua_Rodriguez_Resume.pdf" download="Joshua_Rodriguez_Resume.pdf" class="btn btn-s">↓ Resume</a>
+        <a href="#contact" class="btn btn-s">Get In Touch</a>
+      </div>
+    </div>
+    <div class="headshot-wrap fi">
+      <img src="headshotport.png" alt="Joshua Rodriguez" class="headshot" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="fi">
+    <p class="stitle">About Me</p>
+    <h2 class="section-title">Building <span class="grad-text">Future-Ready</span> Teams</h2>
+    <p class="section-sub">AI operations leader with a human-centered approach.</p>
+  </div>
+  <div class="about-grid fi">
+    <div class="about-text">
+      <p>I'm an AI operations and business transformation leader specializing in scaling Generative and Agentic AI across customer-facing and internal operations. I bridge executive strategy and frontline execution — ensuring AI delivers value without eroding culture, trust, or performance.</p>
+      <p>My approach is rooted in developing people first. Whether designing AI enablement frameworks, building coaching systems, or leading organizational change, I believe the best technology outcomes start with empowered, well-supported teams.</p>
+      <p>Fluent in English and Spanish, with working knowledge of French, Italian, and Japanese.</p>
+      <div class="lang-grid">
+        <div class="lang"><div class="lang-name">English</div><div class="lang-level">Native</div></div>
+        <div class="lang"><div class="lang-name">Spanish</div><div class="lang-level">Fluent</div></div>
+        <div class="lang"><div class="lang-name">French</div><div class="lang-level">Working</div></div>
+        <div class="lang"><div class="lang-name">Italian</div><div class="lang-level">Working</div></div>
+        <div class="lang"><div class="lang-name">Japanese</div><div class="lang-level">Basic</div></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">16+</div><div class="stat-l">Years in Tech</div></div>
+      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">People Led</div></div>
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Fortune 500s</div></div>
+      <div class="stat"><div class="stat-n">5</div><div class="stat-l">Languages</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="fi">
+    <p class="stitle">Capabilities</p>
+    <h2 class="section-title">Skills &amp; <span class="grad-text">Expertise</span></h2>
+    <p class="section-sub">The toolkit I bring to every team and challenge.</p>
+  </div>
+  <div class="skills-grid fi">
+    <div class="skill-cat">
+      <h3>Leadership</h3>
+      <div class="tags">
+        <span class="tag">AI Operations &amp; Enablement</span>
+        <span class="tag">Organizational Change</span>
+        <span class="tag">Executive Coaching</span>
+        <span class="tag">KPI Design &amp; Optimization</span>
+        <span class="tag">Talent Development</span>
+        <span class="tag">Succession Planning</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>AI &amp; Technical</h3>
+      <div class="tags">
+        <span class="tag">GPT-5.2 / Codex</span>
+        <span class="tag">Claude (Sonnet/Opus)</span>
+        <span class="tag">Gemini Pro 2.5</span>
+        <span class="tag">Snowflake</span>
+        <span class="tag">Looker / Tableau</span>
+        <span class="tag">Salesforce / HubSpot</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>Strategy &amp; Culture</h3>
+      <div class="tags">
+        <span class="tag">CX Transformation</span>
+        <span class="tag">Cross-Functional Programs</span>
+        <span class="tag">Ethical AI Adoption</span>
+        <span class="tag">Agile / Scrum</span>
+        <span class="tag">Airtable / G-Suite</span>
+        <span class="tag">Inclusive Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="fi">
+    <p class="stitle">Career</p>
+    <h2 class="section-title">Professional <span class="grad-text">Journey</span></h2>
+    <p class="section-sub">Where I've been and the impact I've made.</p>
+  </div>
+  <div class="tl fi">
+    <div class="tl-item">
+      <div class="date">2022 — Present</div>
+      <h3>Senior CSA Lead (AI Operations Focus)</h3>
+      <div class="co">Square — Remote</div>
+      <ul>
+        <li>Led design and rollout of Generative and Agentic AI solutions enhancing coaching effectiveness and performance management</li>
+        <li>Built scalable AI enablement frameworks increasing adoption and improving KPI outcomes across support operations</li>
+        <li>Designed AI-focused mentoring programs for senior leaders, accelerating readiness for agentic workflows</li>
+        <li>Partnered with Product, Analytics, and Enablement to align AI initiatives with business goals</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="date">2008 — 2022</div>
+      <h3>People Leader</h3>
+      <div class="co">Apple — Central Florida, NYC, Rockland County, NY</div>
+      <ul>
+        <li>Directed end-to-end operations and talent development for organizations of 250+ employees across multiple markets</li>
+        <li>Built and executed market-wide transformation strategies increasing profitability and customer satisfaction</li>
+        <li>Designed and scaled leadership pipelines and succession frameworks for long-term organizational resilience</li>
+        <li>Championed inclusive leadership practices and consistently exceeded CX benchmarks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="fi">
+    <p class="stitle">Education</p>
+    <h2 class="section-title">Academic <span class="grad-text">Foundation</span></h2>
+    <p class="section-sub">Where creativity met technical precision.</p>
+  </div>
+  <div class="tl fi">
+    <div class="tl-item">
+      <h3>School of Art and Design</h3>
+      <div class="co">Vocational Certificates — Architecture &amp; Computer Graphics</div>
+      <ul>
+        <li>Studied structural design principles, spatial planning, and architectural drafting — building a foundation in translating conceptual vision into precise technical blueprints</li>
+        <li>Trained in digital design, 3D modeling, and visual communication — bridging aesthetics and functionality through technology</li>
+        <li>Developed systems thinking and detail-oriented problem-solving skills that continue to shape my approach to organizational design and AI enablement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="fi">
+    <p class="stitle">Portfolio</p>
+    <h2 class="section-title">Featured <span class="grad-text">Work</span></h2>
+    <p class="section-sub">A selection of projects and initiatives I'm proud of.</p>
+  </div>
+  <div class="proj-grid fi">
+    <div class="proj">
+      <div class="proj-banner g1"><span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></span></div>
+      <div class="proj-body">
+        <h3>Menu PDF Generator</h3>
+        <p>Web tool that converts menu data into beautifully formatted PDFs from CSV uploads with 10 style templates.</p>
+        <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <div class="proj-links">
+          <a href="https://jrodriguez1214.github.io/menu-pdf-generator/" target="_blank">Live Demo &#8594;</a>
+          <a href="https://github.com/jrodriguez1214/menu-pdf-generator" target="_blank">GitHub &#8594;</a>
+        </div>
+      </div>
+    </div>
+    <div class="proj">
+      <div class="proj-banner g2"><span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93"/><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.58 3.25 3.93"/><circle cx="12" cy="14" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/><line x1="12" y1="11" x2="12" y2="11.01"/></svg></span></div>
+      <div class="proj-body">
+        <h3>AI Enablement Framework</h3>
+        <p>Scalable framework for rolling out AI tools across customer support operations, improving KPI outcomes and adoption.</p>
+        <div class="proj-tags"><span>AI Strategy</span><span>Change Mgmt</span><span>Coaching</span></div>
+        <div class="proj-links"><a href="ai-framework.html">View Proposal &#8594;</a></div>
+      </div>
+    </div>
+    <div class="proj">
+      <div class="proj-banner g3"><span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
+      <div class="proj-body">
+        <h3>Pocket Wallet</h3>
+        <p>A clean, intuitive personal finance manager that runs entirely in your browser. Track income and expenses, set monthly budgets, and visualize spending with interactive charts.</p>
+        <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Charts</span><span>LocalStorage</span></div>
+        <div class="proj-links">
+          <a href="https://jrodriguez1214.github.io/personal-finance-app/" target="_blank">Live Demo &#8594;</a>
+          <a href="https://github.com/jrodriguez1214/personal-finance-app" target="_blank">GitHub &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="fi">
+    <p class="stitle">Connect</p>
+    <h2 class="section-title">Get In <span class="grad-text">Touch</span></h2>
+    <p class="section-sub">Have a question or opportunity? I'd love to hear from you.</p>
+  </div>
+  <div class="contact-grid fi">
+    <form class="contact-form" onsubmit="event.preventDefault();showToast()">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn btn-p" style="width:fit-content">Send Message</button>
+    </form>
+    <div class="contact-info">
+      <div class="c-item">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <div><a href="mailto:joshua_rodriguez@me.com">joshua_rodriguez@me.com</a><span>Email me anytime</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><a href="tel:3473270672">347-327-0672</a><span>Call or text</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div><a href="https://www.linkedin.com/in/rodriguezjoshua/" target="_blank">LinkedIn</a><span>Let's connect</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
+        <div><a href="https://github.com/jrodriguez1214" target="_blank">GitHub</a><span>Check out my code</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><span style="color:var(--text);font-weight:500">Central Florida</span><span>Remote-ready</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Joshua Rodriguez. Built with purpose.</p>
+</footer>
+
+<a href="#hero" class="back-top" id="backTop" aria-label="Back to top">&#8593;</a>
+<div class="toast" id="toast">Message sent! I'll get back to you soon.</div>
+
+<script>
+/* Theme */
+function toggleTheme(){
+  var t=document.documentElement;
+  var n=t.getAttribute('data-theme')==='dark'?'light':'dark';
+  t.setAttribute('data-theme',n);
+  localStorage.setItem('theme',n);
+}
+(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s)})();
+
+/* Toast */
+function showToast(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3000)}
+
+/* Scroll-triggered fade-in */
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('v')})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fi').forEach(function(el){obs.observe(el)});
+
+/* Navbar scroll state + progress bar + back-to-top */
+var sp=document.getElementById('scrollProgress');
+var bt=document.getElementById('backTop');
+window.addEventListener('scroll',function(){
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  sp.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+  bt.classList.toggle('show',window.scrollY>400);
+});
+
+/* Close mobile nav on link click */
+document.querySelectorAll('.nav-links a').forEach(function(l){l.addEventListener('click',function(){document.querySelector('.nav-links').classList.remove('open')})});
+
+/* Staggered card animations */
+document.querySelectorAll('.proj-grid .proj, .skills-grid .skill-cat, .stats .stat').forEach(function(el,i){
+  el.style.transitionDelay=(i*0.06)+'s';
+});
+</script>
+</body>
+</html>

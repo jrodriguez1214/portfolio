@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Framework - Joshua Rodriguez</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--surface2:#1a1a1a;--text:#e0e0e0;--text-secondary:#999;--accent:#6c63ff;--accent2:#00d4aa;--gradient:linear-gradient(135deg,#6c63ff,#00d4aa);--border:#222}
+[data-theme="light"]{--bg:#f5f5f5;--surface:#fff;--surface2:#f0f0f0;--text:#1a1a1a;--text-secondary:#666;--border:#ddd}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:all .3s}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.nav{position:fixed;top:0;width:100%;background:rgba(10,10,10,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:1000;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+[data-theme="light"] .nav{background:rgba(255,255,255,.9)}
+.nav-brand{font-size:1.5rem;font-weight:700;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--accent)}
+.theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.5rem 1rem;border-radius:50px;cursor:pointer;font-size:.9rem;transition:all .3s}
+.hero{padding:8rem 2rem 4rem;text-align:center;max-width:900px;margin:0 auto}
+.hero h1{font-size:2.8rem;margin-bottom:1rem;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.2rem;color:var(--text-secondary);max-width:700px;margin:0 auto}
+.section{max-width:1000px;margin:0 auto;padding:3rem 2rem}
+.section-title{font-size:1.8rem;margin-bottom:2rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);display:inline-block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;margin-bottom:1.5rem;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,99,255,.1)}
+.card h3{color:var(--accent);margin-bottom:.5rem;font-size:1.3rem}
+.card h4{color:var(--accent2);margin:1rem 0 .5rem;font-size:1.1rem}
+.card ul{padding-left:1.5rem;margin:.5rem 0}
+.card li{margin:.4rem 0;color:var(--text-secondary)}
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.phase-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;position:relative;overflow:hidden}
+.phase-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)}
+.phase-card .phase-label{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:.5rem}
+.phase-card h3{margin-bottom:.75rem}
+.phase-card ul{padding-left:1.5rem}
+.phase-card li{margin:.4rem 0;color:var(--text-secondary)}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin:1.5rem 0}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center}
+.metric-value{font-size:2rem;font-weight:700;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.metric-label{color:var(--text-secondary);font-size:.9rem;margin-top:.25rem}
+.timeline{position:relative;padding-left:2rem;border-left:2px solid var(--accent)}
+.timeline-item{margin-bottom:2rem;position:relative}
+.timeline-item::before{content:'';position:absolute;left:-2.35rem;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--gradient)}
+.timeline-item h4{color:var(--accent2);margin-bottom:.25rem}
+.timeline-item p{color:var(--text-secondary)}
+.risk-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem}
+.risk-item .concern{font-weight:600;color:var(--accent);margin-bottom:.5rem;font-style:italic}
+.risk-item .response{color:var(--text-secondary)}
+.back-link{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent);font-weight:500;margin-bottom:1rem;transition:gap .3s}
+.back-link:hover{gap:.75rem;color:var(--accent2)}
+.footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text-secondary);margin-top:3rem}
+@media(max-width:768px){.hero h1{font-size:2rem}.nav-links{gap:1rem}.phase-grid{grid-template-columns:1fr}.metrics-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand">JR</a>
+  <div class="nav-links">
+    <a href="index.html">Portfolio</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#contact">Contact</a>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+  <h1>Leadership AI Coalition</h1>
+  <p>A 6-month pilot proposal to accelerate AI tool adoption across Customer Operations through cross-functional leader champions</p>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Executive Summary</h2>
+  <div class="card">
+    <p>Customer Operations currently ranks <strong>second-lowest in AI tool adoption across the organization</strong>, despite representing the company's largest opportunity for AI-driven efficiency gains. While significant investments have been made in AI tooling and infrastructure, adoption remains inconsistent and uneven across teams.</p>
+    <br>
+    <p>This proposal recommends the establishment of a <strong>Leadership AI Coalition (The AI Collective)</strong> &mdash; a cross-functional group of high-performing team leaders who will pilot, test, and scale AI tools in real support environments. The coalition will create implementation playbooks, training materials, and facilitate Spark Sessions to accelerate AI adoption.</p>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-value">10%</div><div class="metric-label">Productivity Lift Target</div></div>
+    <div class="metric-card"><div class="metric-value">25%</div><div class="metric-label">AI Tool Usage Increase</div></div>
+    <div class="metric-card"><div class="metric-value">5-7</div><div class="metric-label">Coalition Members</div></div>
+    <div class="metric-card"><div class="metric-value">6 mo</div><div class="metric-label">Pilot Duration</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Proposal Goals</h2>
+  <div class="card">
+    <ul>
+      <li>Establish structured support for AI tool implementation across Customer Operations teams</li>
+      <li>Create safe spaces for leaders to learn, experiment, and share ownership of AI innovation</li>
+      <li>Develop practical playbooks and training materials that translate AI capabilities into human workflows</li>
+      <li>Accelerate productive usage through frontline leader champions who model and promote AI tools</li>
+      <li>Maintain Customer Operations ownership of AI transformation strategy and execution</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Coalition Structure</h2>
+  <div class="card">
+    <h3>Pilot Team Composition</h3>
+    <ul>
+      <li>One team leader from each major support space &mdash; 5-7 total across multiple product lines</li>
+      <li>Selection criteria: Demonstrated passion for AI + high performance track record</li>
+      <li>Expansion path: Scale across the broader organization following successful pilot</li>
+    </ul>
+    <h4>Operating Principles</h4>
+    <ul>
+      <li>Hands-on, iterative approach guided by frontline feedback</li>
+      <li>Focus on practical implementation over theoretical knowledge</li>
+      <li>Build tools and workflows specifically for Customer Operations business needs</li>
+      <li>Ensure adoption feels natural, trusted, and impactful from day one</li>
+    </ul>
+    <h4>Core Activities</h4>
+    <ul>
+      <li>Pilot and test AI workflows in real support environments</li>
+      <li>Document implementation best practices and success patterns</li>
+      <li>Create training materials for leader enablement</li>
+      <li>Scale proven workflows across additional teams</li>
+      <li>Iterate based on ongoing feedback and performance data</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Existing AI Workflow Foundation</h2>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-label">Building Expertise</div>
+      <h3>Knowledge &amp; Comfort</h3>
+      <ul><li>Informative Weekly Digests or internal knowledge site</li><li>Ongoing Learning Content through pointed, automated research</li></ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Team Member Experience</div>
+      <h3>Leader Enablement</h3>
+      <ul><li>1:1 Prep Automations for team leaders</li><li>Interactive workshops for support specialists</li><li>Reporting</li></ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Customer Experience</div>
+      <h3>CX Enhancement</h3>
+      <ul><li>AI-powered troubleshooting tools</li><li>Voice of the Customer feedback analysis</li><li>Insight Loops (contact and theme research)</li></ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Business Impact</div>
+      <h3>Measurable Outcomes</h3>
+      <ul><li>KPI Performance tracking</li><li>Ongoing Learning Content</li><li>CSAT improvement and richer customer interactions</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Program Phases</h2>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-label">Phase 1</div>
+      <h3>Foundation (Month 1)</h3>
+      <ul><li>Coalition formation and member coalescing</li><li>Identification of 3-5 high-impact AI use cases</li><li>Spark Sessions Launch</li><li>Development of communication plan</li></ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 2</div>
+      <h3>Pilot (Months 2-3)</h3>
+      <ul><li>Testing of selected AI workflows with coalition teams</li><li>Collection and analysis of feedback data</li><li>Creation of self-service resources and documentation</li><li>Measurement of early impact metrics against baseline</li></ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 3</div>
+      <h3>Scale (Months 4-6)</h3>
+      <ul><li>Training of additional leaders on proven workflows</li><li>Expansion of successful pilots to broader teams</li><li>Presentation of results and recommendations</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Timeline</h2>
+  <div class="timeline">
+    <div class="timeline-item"><h4>Q1 &mdash; Month 1</h4><p>Coalition formation; use case identification; metrics framework development. Establish governance structure and identify pilot workflows.</p></div>
+    <div class="timeline-item"><h4>Q2 &mdash; Month 2</h4><p>Pilot kickoff; begin organized testing; establish communication cadence. Launch first pilot workflow; begin data collection &amp; Spark Sessions.</p></div>
+    <div class="timeline-item"><h4>Q2 &mdash; Month 3</h4><p>Continue pilot testing; gather feedback; document early learnings. Iterate on workflows based on feedback; expand pilot scope.</p></div>
+    <div class="timeline-item"><h4>Q2 &mdash; Month 4</h4><p>Complete pilot phase and begin transitioning to scale; finalize playbooks; prepare training materials.</p></div>
+    <div class="timeline-item"><h4>Q3 &mdash; Month 5</h4><p>Train additional leaders; expand pilots to more teams; create self-service resources. Scale successful workflows.</p></div>
+    <div class="timeline-item"><h4>Q3 &mdash; Month 6</h4><p>Present results; develop recommendations; plan for ongoing program. Measure final outcomes; determine next phase structure.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Success Metrics</h2>
+  <div class="card">
+    <h3>Quantitative Measures</h3>
+    <ul>
+      <li><strong>AI Tool Adoption + Confidence</strong> &mdash; Overall usage across Customer Operations (increasing)</li>
+      <li><strong>Leader Efficiency Lift</strong> (increasing)</li>
+      <li><strong>Adoption Time Reduction</strong> (decreasing)</li>
+    </ul>
+    <h4>Qualitative Measures</h4>
+    <ul>
+      <li>Leader testimonials (surveys) and case studies collected at various stages</li>
+      <li>Adoption stories from frontline team leaders</li>
+      <li>Increased participation in AI tool workshops with feedback and iteration</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Deliverables</h2>
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-value">3-5</div><div class="metric-label">AI Implementation Playbooks</div></div>
+    <div class="metric-card"><div class="metric-value">&#128218;</div><div class="metric-label">Leader Training Materials</div></div>
+    <div class="metric-card"><div class="metric-value">&#128202;</div><div class="metric-label">Metrics Dashboard</div></div>
+    <div class="metric-card"><div class="metric-value">&#128221;</div><div class="metric-label">Best Practices Documentation</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Resource Requirements</h2>
+  <div class="card">
+    <h3>Time Investment</h3>
+    <h4>Coalition Members: 1-2 hours/week</h4>
+    <ul><li>Bi-Weekly 30 minute coalition meeting</li><li>1-2 hours pilot testing, implementation, documentation and feedback</li></ul>
+    <h4>Leadership Sponsor: 15-30 min biweekly</h4>
+    <ul><li>Bi-weekly check-ins with coalition lead</li><li>Monthly steering committee participation</li></ul>
+    <h4>Budget</h4>
+    <ul><li>Minimal investment required &mdash; existing AI tools already licensed</li><li>No new headcount needed</li><li>Leverages current leader capacity</li></ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Governance &amp; Reporting</h2>
+  <div class="card">
+    <h3>Leadership Structure</h3>
+    <ul><li><strong>DRI:</strong> Joshua Rodriguez</li><li><strong>Coalition Members:</strong> 5-7 People leaders and cross-functional partners across multiple product lines</li></ul>
+    <h4>Meeting Cadence</h4>
+    <ul><li><strong>Weekly:</strong> Coalition working session (1 hour)</li><li><strong>Bi-weekly:</strong> Sponsor check-in (15-30 minutes)</li><li><strong>Monthly:</strong> Steering committee update</li></ul>
+    <h4>Reporting</h4>
+    <ul><li>Monthly impact dashboard on internal platforms</li><li>Quarterly presentation</li><li>Ongoing messaging channel updates</li></ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Risk Mitigation</h2>
+  <div class="risk-item"><div class="concern">"We're already investing in AI tools &mdash; why another group?"</div><div class="response">This coalition builds adoption capacity, not new tools. Technology investments only deliver ROI if frontline leaders know how to apply and champion them effectively. This is a bridge between technology and people.</div></div>
+  <div class="risk-item"><div class="concern">"Do we have the bandwidth or budget for this?"</div><div class="response">The coalition starts lean with existing leaders dedicating a small portion of time each week. The return comes in smoother adoption, less rework, and higher team productivity &mdash; with measurable outcomes including 10% efficiency lift.</div></div>
+  <div class="risk-item"><div class="concern">"Can we make our leaders tech experts?"</div><div class="response">The coalition isn't about coding or building tools; it's about translating AI into human workflows. These leaders' proximity to customer work makes them uniquely qualified to lead adoption change.</div></div>
+  <div class="risk-item"><div class="concern">"What's the measurable ROI?"</div><div class="response">Success will be defined through pilot metrics such as adoption ramp time, total AI tool usage, and reduction in repetitive escalations. Initial success metrics are small, clear, and quick to measure.</div></div>
+  <div class="risk-item"><div class="concern">"Will this slow down our current AI rollout?"</div><div class="response">The coalition accelerates adoption by testing tools with real teams first, reducing rollout friction and building trust faster. It positions the coalition as an enabler, not a gatekeeper.</div></div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Next Steps</h2>
+  <div class="timeline">
+    <div class="timeline-item"><h4>Week 1</h4><p>Secure executive sponsorship and approval</p></div>
+    <div class="timeline-item"><h4>Week 2</h4><p>Identify and invite coalition members</p></div>
+    <div class="timeline-item"><h4>Week 3</h4><p>Conduct kickoff meeting and develop charter</p></div>
+    <div class="timeline-item"><h4>Week 4</h4><p>Begin use case prioritization and metrics framework development</p></div>
+    <div class="timeline-item"><h4>Month 2</h4><p>Launch first pilot workflow</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Leadership AI Coalition Proposal &mdash; Joshua Rodriguez | <a href="mailto:joshua_rodriguez@me.com">joshua_rodriguez@me.com</a></p>
+  <p style="margin-top:.5rem"><a href="index.html">&larr; Back to Portfolio</a></p>
+</footer>
+
+<script>
+function toggleTheme(){var b=document.body,c=b.getAttribute('data-theme'),n=c==='light'?'dark':'light';b.setAttribute('data-theme',n);localStorage.setItem('theme',n)}
+(function(){var s=localStorage.getItem('theme');if(s)document.body.setAttribute('data-theme',s)})();
+</script>
+</body>
+</html>
