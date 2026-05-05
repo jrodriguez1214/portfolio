@@ -437,11 +437,12 @@ footer a{color:var(--accent);text-decoration:none}
     <p class="section-sub">Have a question or opportunity? I'd love to hear from you.</p>
   </div>
   <div class="contact-grid fi">
-    <form class="contact-form" onsubmit="event.preventDefault();showToast()">
-      <input type="text" placeholder="Your Name" required>
-      <input type="email" placeholder="Your Email" required>
-      <textarea placeholder="Your Message" required></textarea>
-      <button type="submit" class="btn btn-p" style="width:fit-content">Send Message</button>
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/maqvjwje" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <input type="hidden" name="_subject" value="New message from your portfolio!">
+      <button type="submit" class="btn btn-p" style="width:fit-content" id="submitBtn">Send Message</button>
     </form>
     <div class="contact-info">
       <div class="c-item">
@@ -486,7 +487,38 @@ function toggleTheme(){
 (function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s)})();
 
 /* Toast */
-function showToast(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3000)}
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(msg) t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},3000);
+}
+
+/* Contact Form - AJAX Submit */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var form=this;
+  var btn=document.getElementById('submitBtn');
+  btn.textContent='Sending...';
+  btn.disabled=true;
+  fetch(form.action,{
+    method:'POST',
+    body:new FormData(form),
+    headers:{'Accept':'application/json'}
+  }).then(function(r){
+    if(r.ok){
+      showToast('Message sent! I\'ll get back to you soon.');
+      form.reset();
+    } else {
+      showToast('Oops! Something went wrong. Try emailing me directly.');
+    }
+  }).catch(function(){
+    showToast('Network error. Please try again or email me directly.');
+  }).finally(function(){
+    btn.textContent='Send Message';
+    btn.disabled=false;
+  });
+});
 
 /* Scroll-triggered fade-in */
 var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('v')})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
